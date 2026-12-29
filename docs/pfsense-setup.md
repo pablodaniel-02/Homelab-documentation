@@ -28,14 +28,14 @@ The block rules are placed above the pass rule, because pfSense uses the first r
 
 ### TARGET (VLAN 20)
 
-Metasploitable 2 runs here. The zone has no rules, so pfSense blocks every connection it tries to start to other networks. It can still reply when Kali connects to it.
+The machines I attack are placed here. They can only send logs to the SIEM. Everything else they try to start is blocked.
 
 ### MONITOR (VLAN 30)
 
-Reserved for Wazuh. Monitoring gets its own zone so that it is separated from the machines being attacked.
+The SIEM runs here, separated from the machines being attacked. It can reach the internet for updates, but not my home network.
 
 ## Testing
 
-From Kali, the internet responds and the home network does not.
+From Kali, the internet and the target respond, but the home network does not.
 
 <img width="650" height="595" alt="image" src="https://github.com/user-attachments/assets/5cf70701-47e8-465d-965f-4a7024810924" />
