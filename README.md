@@ -2,7 +2,7 @@
 
 A self-hosted security lab running on a single Proxmox VE host.
 
-**Status:** Network segmentation complete. Next step: Wazuh SIEM.
+**Status:** Segmentation and Wazuh SIEM running. Next step: first attack and detection.
 
 ## Overview
 
@@ -29,6 +29,8 @@ The lab runs on one small server at home. Some of the machines are vulnerable on
 | Metasploitable 2 | VM | Deliberately vulnerable target |
 | WireGuard | LXC | VPN for remote access |
 | Nextcloud | LXC | File storage and sync |
+| Wazuh | VM | SIEM that collects logs and shows alerts |
+| Ubuntu target | VM | Monitored machine with the Wazuh agent |
 
 ## Network Segmentation
 
@@ -41,7 +43,9 @@ pfSense splits the lab into three zones. Each zone has its own VLAN and subnet.
 |---|---|---|---|
 | Management | untagged | 10.10.10.0/24 | pfSense administration |
 | ATTACKER | 10 | 10.10.11.0/24 | Target and internet, not the home network |
-| TARGET | 20 | 10.10.12.0/24 | Cannot start connections to other networks |
-| MONITOR | 30 | 10.10.13.0/24 | Not in use yet |
+| TARGET | 20 | 10.10.12.0/24 | Only the agent port on Wazuh |
+| MONITOR | 30 | 10.10.13.0/24 | Internet, not the home network |
 
 Setup, firewall rules and test results: [docs/pfsense-setup.md](docs/pfsense-setup.md)
+
+SIEM setup: [docs/wazuh-setup.md](docs/wazuh-setup.md)
